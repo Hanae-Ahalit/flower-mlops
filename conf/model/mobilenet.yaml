@@ -1,3 +1,3 @@
-num_classes: 5
-dense_units: 512
-dropout: 0.3
+num_classes: 5   # Number of flower categories (5).
+dense_units: 256  #The number of neurons in your Dense (fully connected) layer.
+dropout: 0.3249  # During training, randomly 30% of the neurons in the relevant layer are temporarily disabled. to prevent overfitting
