@@ -4,9 +4,9 @@ import matplotlib
 
 matplotlib.use("Agg")  # draw to files, no window needed
 
-import matplotlib.pyplot as plt
-import numpy as np
-from sklearn.metrics import classification_report, confusion_matrix
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+from sklearn.metrics import classification_report, confusion_matrix  # noqa: E402
 
 
 def collect_predictions(model, dataset):

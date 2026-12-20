@@ -8,7 +8,6 @@ from pathlib import Path
 
 import hydra
 import numpy as np
-import tensorflow as tf
 from omegaconf import DictConfig
 from PIL import Image
 from tensorflow import keras
@@ -77,8 +76,8 @@ def split_dataset(class_root: Path, split_dir: str, ratios: dict, seed: int) -> 
         n_val = int(len(images) * ratios["val"])
         subsets = {
             "train": images[:n_train],
-            "val": images[n_train:n_train + n_val],
-            "test": images[n_train + n_val:],
+            "val": images[n_train : n_train + n_val],
+            "test": images[n_train + n_val :],
         }
         for subset, files in subsets.items():
             target = split_path / subset / class_dir.name

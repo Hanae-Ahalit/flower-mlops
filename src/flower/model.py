@@ -80,6 +80,7 @@ def train_model(model: keras.Model, train_set, val_set, epochs: int, patience: i
         callbacks=build_callbacks(patience),
     )
 
+
 def evaluate_model(model: keras.Model, dataset) -> dict:
     """Evaluate the model on a dataset and return loss and accuracy."""
     loss, accuracy = model.evaluate(dataset, verbose=0)
@@ -96,7 +97,9 @@ def save_model(
     print(f"Model saved to {model_path}")
 
 
-def unfreeze_top_layers(model: keras.Model, num_layers: int, learning_rate: float) -> None:
+def unfreeze_top_layers(
+    model: keras.Model, num_layers: int, learning_rate: float
+) -> None:
     """Unfreeze the top layers of the backbone for fine-tuning.
 
     BatchNormalization layers stay frozen, which keeps fine-tuning stable.
