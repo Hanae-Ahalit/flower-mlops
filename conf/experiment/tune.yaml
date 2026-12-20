@@ -5,6 +5,7 @@ defaults:
 # Tuning runs: only validation is used, no test evaluation, no model saving
 train:
   final: false
+  fine_tune: false
   epochs: 10
 
 tracking:

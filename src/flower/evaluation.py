@@ -44,13 +44,13 @@ def plot_confusion_matrix(y_true, y_pred, class_names: list):
     return fig
 
 
-def plot_history(history):
-    """Draw training and validation loss/accuracy curves."""
+def plot_history(history: dict):
+    """Draw training and validation loss/accuracy curves from a metrics dict."""
     fig, (ax_loss, ax_acc) = plt.subplots(1, 2, figsize=(10, 4))
     for key in ("loss", "val_loss"):
-        ax_loss.plot(history.history[key], label=key)
+        ax_loss.plot(history[key], label=key)
     for key in ("accuracy", "val_accuracy"):
-        ax_acc.plot(history.history[key], label=key)
+        ax_acc.plot(history[key], label=key)
     ax_loss.set_title("Loss")
     ax_acc.set_title("Accuracy")
     ax_loss.set_xlabel("Epoch")

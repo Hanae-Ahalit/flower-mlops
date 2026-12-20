@@ -37,7 +37,9 @@ def build_model(
         input_shape=(height, width, 3),
         pooling="avg",
         weights="imagenet",
+        name="backbone",
     )
+
     backbone.trainable = False  # keep the pretrained features frozen
 
     inputs = keras.Input(shape=(height, width, 3))
@@ -92,3 +94,30 @@ def save_model(
     model.save(model_path)
     Path(class_names_path).write_text(json.dumps(class_names))
     print(f"Model saved to {model_path}")
+
+
+def unfreeze_top_layers(model: keras.Model, num_layers: int, learning_rate: float) -> None:
+    """Unfreeze the top layers of the backbone for fine-tuning.
+
+    BatchNormalization layers stay frozen, which keeps fine-tuning stable.
+    The model must be recompiled after changing which layers are trainable,
+    and a very low learning rate protects the pretrained features.
+
+    Args:
+        model: The trained model that contains a layer named "backbone".
+        num_layers: Number of backbone layers (counted from the top) to unfreeze.
+        learning_rate: Learning rate for the fine-tuning phase.
+    """
+    backbone = model.get_layer("backbone")
+    backbone.trainable = True
+    for layer in backbone.layers[:-num_layers]:
+        layer.trainable = False
+    for layer in backbone.layers[-num_layers:]:
+        if isinstance(layer, layers.BatchNormalization):
+            layer.trainable = False
+
+    model.compile(
+        optimizer=keras.optimizers.Adam(learning_rate),
+        loss="sparse_categorical_crossentropy",
+        metrics=["accuracy"],
+    )

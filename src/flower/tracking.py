@@ -26,8 +26,8 @@ def flatten_config(cfg: DictConfig) -> dict:
     return flat
 
 
-def log_history(history) -> None:
-    """Log every per-epoch metric of a Keras History object to MLflow."""
-    for metric_name, values in history.history.items():
+def log_history(history: dict) -> None:
+    """Log every per-epoch metric of a metrics dict to MLflow."""
+    for metric_name, values in history.items():
         for epoch, value in enumerate(values):
             mlflow.log_metric(metric_name, float(value), step=epoch)

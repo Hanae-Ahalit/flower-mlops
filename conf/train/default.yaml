@@ -1,6 +1,11 @@
 epochs: 10
 learning_rate: 0.00015283
 patience: 3  #  Controls Early stopping: If the validation metric doesn't improve for 3 consecutive epochs, training stops early.
+fine_tune: true
+fine_tune_layers: 30
+fine_tune_learning_rate: 0.00001
+fine_tune_epochs: 10
+fine_tune_patience: 3
 model_path: models/flower_model.keras
 class_names_path: models/class_names.json
 final: true
