@@ -226,7 +226,6 @@ __marimo__/
 
 
 .venv/
-data/raw/
 data/split/
 mlruns/
 outputs/
