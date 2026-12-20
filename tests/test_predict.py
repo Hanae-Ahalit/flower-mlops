@@ -36,3 +36,37 @@ def test_predict_image(simple_model, image_bytes):
     assert 0.0 <= result["confidence"] <= 1.0
     assert set(result["probabilities"]) == set(CLASSES)
     assert sum(result["probabilities"].values()) == pytest.approx(1.0, abs=1e-4)
+
+
+def test_resolve_uses_local_files(fake_model_files):
+    """Existing local files are used and nothing is downloaded."""
+    model_path, classes_path = map(str, fake_model_files)
+    result = predict.resolve_model_files(model_path, classes_path, "user/repo")
+    assert result == (model_path, classes_path)
+
+
+def test_resolve_downloads_when_missing(tmp_path, monkeypatch):
+    """Missing local files are downloaded from the Hugging Face repo."""
+    calls = []
+
+    def fake_download(repo_id, filename):
+        calls.append((repo_id, filename))
+        return f"/cache/{filename}"
+
+    monkeypatch.setattr(predict, "hf_hub_download", fake_download)
+    result = predict.resolve_model_files(
+        str(tmp_path / "no.keras"), str(tmp_path / "no.json"), "user/repo"
+    )
+    assert result == ("/cache/flower_model.keras", "/cache/class_names.json")
+    assert calls == [
+        ("user/repo", "flower_model.keras"),
+        ("user/repo", "class_names.json"),
+    ]
+
+
+def test_resolve_raises_without_repo(tmp_path):
+    """Missing files and no repo configured give a clear error."""
+    with pytest.raises(FileNotFoundError):
+        predict.resolve_model_files(
+            str(tmp_path / "no.keras"), str(tmp_path / "no.json")
+        )

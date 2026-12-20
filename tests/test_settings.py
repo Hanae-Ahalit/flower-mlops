@@ -8,8 +8,8 @@ def test_defaults(monkeypatch):
     for name in ("MODEL_PATH", "CLASS_NAMES_PATH", "MAX_UPLOAD_MB"):
         monkeypatch.delenv(name, raising=False)
     settings = get_settings()
-    assert settings.model_path == "models/flower_model.keras"
-    assert settings.class_names_path == "models/class_names.json"
+    assert settings.hf_repo_id == ""
+    assert settings.hf_model_file == "flower_model.keras"
     assert settings.max_upload_mb == 5
 
 
