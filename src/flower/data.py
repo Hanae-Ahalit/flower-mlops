@@ -142,7 +142,7 @@ def augment_train_set(
     return written
 
 
-def load_datasets(split_dir: str, height: int, width: int, batch_size: int):
+def load_datasets(split_dir: str, height: int, width: int, batch_size: int, seed: int):
     """Load train, validation and test sets from the split folder.
 
     Returns:
@@ -151,7 +151,7 @@ def load_datasets(split_dir: str, height: int, width: int, batch_size: int):
     split_path = Path(split_dir)
     common = {"image_size": (height, width), "batch_size": batch_size}
     train_set = keras.utils.image_dataset_from_directory(
-        split_path / "train", shuffle=True, seed=123, **common
+        split_path / "train", shuffle=True, seed=seed, **common
     )
     val_set = keras.utils.image_dataset_from_directory(
         split_path / "val", shuffle=False, **common
