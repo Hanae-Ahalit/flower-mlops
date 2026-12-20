@@ -36,7 +36,10 @@ INDEX_HTML = """<!DOCTYPE html>
       if (file) { preview.src = URL.createObjectURL(file); }
     });
     document.getElementById("send").addEventListener("click", async () => {
-      if (!fileInput.files[0]) { result.textContent = "Choose an image first."; return; }
+      if (!fileInput.files[0]) {
+        result.textContent = "Choose an image first.";
+        return;
+      }
       const body = new FormData();
       body.append("file", fileInput.files[0]);
       result.textContent = "Predicting...";
