@@ -1,0 +1,11 @@
+url: https://...flower_photos.tgz   # where to download from
+raw_dir: data/raw                   # where originals go
+split_dir: data/split               # where train/val/test go
+height: 180                         # image size the model expects
+width: 180
+batch_size: 32                      # images per training step
+split:
+  train: 0.7                        # 70% / 15% / 15%
+  val: 0.15
+  test: 0.15
+copies_per_image: 5                 # augmented copies per train image
