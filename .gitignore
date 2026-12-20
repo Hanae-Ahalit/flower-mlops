@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+
+
+.venv/
+data/raw/
+data/split/
+mlruns/
+outputs/
+models/*.keras
+.idea/
