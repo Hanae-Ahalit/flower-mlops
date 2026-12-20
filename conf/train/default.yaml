@@ -1,0 +1,5 @@
+epochs: 10
+learning_rate: 0.001
+patience: 3
+model_path: models/flower_model.keras
+class_names_path: models/class_names.json
