@@ -6,7 +6,11 @@ from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
-from flower.predict import load_model_and_classes, predict_image
+from flower.predict import (
+    load_model_and_classes,
+    predict_image,
+    resolve_model_files,
+)
 from flower.settings import get_settings
 
 INDEX_HTML = """<!DOCTYPE html>
@@ -68,8 +72,15 @@ async def lifespan(app: FastAPI):
     """Load the model once at startup and keep it in the app state."""
     settings = get_settings()
     app.state.settings = settings
+    model_path, classes_path = resolve_model_files(
+        settings.model_path,
+        settings.class_names_path,
+        settings.hf_repo_id,
+        settings.hf_model_file,
+        settings.hf_classes_file,
+    )
     app.state.model, app.state.class_names = load_model_and_classes(
-        settings.model_path, settings.class_names_path
+        model_path, classes_path
     )
     yield
 
