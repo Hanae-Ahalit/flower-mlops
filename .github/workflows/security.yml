@@ -1,0 +1,28 @@
+﻿name: Security audit
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # every Monday at 06:00 UTC
+  workflow_dispatch:       # also lets you start it manually
+  push:
+    paths:
+      - "requirements-app.txt"
+      - "requirements-test.txt"
+
+jobs:
+  pip-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone repo in runner
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install pip-audit
+        run: pip install pip-audit
+
+      - name: Audit app dependencies for known vulnerabilities
+        run: pip-audit -r requirements-app.txt
