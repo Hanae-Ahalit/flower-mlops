@@ -47,7 +47,6 @@ def resolve_model_files(
     Raises:
         FileNotFoundError: If the files are missing and no repo is configured.
     """
-
     if Path(model_path).exists() and Path(class_names_path).exists():
         return model_path, class_names_path
     if not repo_id:
