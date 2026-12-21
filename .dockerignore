@@ -1,0 +1,17 @@
+.git
+.github
+.idea
+.dvc
+.venv
+data/
+models/
+mlruns/
+mlflow.db
+multirun/
+outputs/
+tests/
+conf/
+__pycache__/
+*.pyc
+.coverage
+htmlcov/
